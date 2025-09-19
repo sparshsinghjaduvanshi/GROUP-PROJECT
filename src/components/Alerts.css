@@ -1,0 +1,26 @@
+.alert {
+  padding: 12px;
+  border-radius: 8px;
+  margin: 10px 0;
+  font-weight: bold;
+  font-size: 16px;
+  text-align: center;
+  animation: blink 1s infinite;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Light Mode */
+body.light-mode .alert {
+  background-color: #ff4d6d; /* original red */
+  color: white;
+}
+
+/* Dark Mode */
+body.dark-mode .alert {
+  background-color: #ff6f81; /* slightly lighter red for dark bg */
+  color: #ffffff;
+}
+
+@keyframes blink {
+  50% { opacity: 0.6; }
+}
