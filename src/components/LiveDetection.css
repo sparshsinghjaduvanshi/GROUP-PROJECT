@@ -1,44 +1,118 @@
+/* Base live-detection styling */
 .live-detection {
-  padding: 20px;
-  font-family: Arial, sans-serif;
-  transition: color 0.3s;
+  padding: 40px;
+  font-family: 'Arial', sans-serif;
+  min-height: 100vh;
+  position: relative;
+  color: var(--text-color);
+  background: var(--bg-gradient);
+  overflow-y: auto; /* vertical scroll for Live Detection */
+  transition: background 0.3s, color 0.3s;
 }
 
+/* Floating particles */
+.live-detection::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 30px 30px;
+  animation: moveParticles 30s linear infinite;
+  z-index: 0;
+}
+
+@keyframes moveParticles {
+  0% { background-position: 0 0; }
+  100% { background-position: 200px 200px; }
+}
+
+/* Two-column layout */
+.live-detection-content {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+/* Left Column: Chart */
+.chart-column {
+  flex: 1 1 50%;
+}
+
+/* Right Column: Info / Controls */
+.info-column {
+  flex: 1 1 45%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Chart container */
 .chart-container {
-  margin-bottom: 20px;
+  padding: 20px;
+  border-radius: 15px;
+  background: var(--chart-bg);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+  position: relative;
+  z-index: 1;
+  transition: background 0.3s;
 }
 
 /* Buttons */
 .buttons {
   display: flex;
-  gap: 10px;
+  gap: 15px;
 }
 
 .buttons button {
-  padding: 10px 20px;
-  background-color: #00b4d8;
+  padding: 12px 25px;
+  background-color: var(--btn-bg);
   border: none;
-  border-radius: 5px;
-  color: white;
+  border-radius: 8px;
+  color: var(--btn-text);
   font-size: 16px;
+  font-weight: bold;
   cursor: pointer;
-  transition: background-color 0.3s;
+  transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
 }
 
 .buttons button:hover {
-  background-color: #0077b6;
+  background-color: var(--btn-hover);
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(0, 173, 181, 0.7);
 }
 
-/* Dark Mode chart container background */
-body.dark-mode .chart-container {
-  background-color: #1e1e1e;
-  padding: 10px;
-  border-radius: 10px;
+/* Alerts */
+.alert {
+  padding: 15px 20px;
+  border-radius: 12px;
+  background-color: rgba(255, 0, 0, 0.85);
+  color: #ffffff;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(255, 0, 0, 0.5);
 }
 
-/* Light Mode chart container */
-body.light-mode .chart-container {
-  background-color: #ffffff;
-  padding: 10px;
-  border-radius: 10px;
+/* ===== Light Mode Variables ===== */
+body.light-mode {
+  --bg-gradient: linear-gradient(135deg, #869dc4, #0c3c52);
+  --text-color: #000000;
+  --chart-bg: rgba(255,255,255,0.85);
+  --btn-bg: #00b4d8;
+  --btn-hover: #0077b6;
+  --btn-text: #ffffff;
+}
+
+/* ===== Dark Mode Variables ===== */
+body.dark-mode {
+  --bg-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  --text-color: #ffffff;
+  --chart-bg: rgba(40,40,60,0.85);
+  --btn-bg: #00adb5;
+  --btn-hover: #008b95;
+  --btn-text: #ffffff;
 }

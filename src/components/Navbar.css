@@ -22,6 +22,7 @@ body.dark-mode .navbar {
 .navbar-logo {
   font-size: 20px;
   font-weight: bold;
+  white-space: nowrap;
 }
 
 /* Navbar links buttons */
@@ -33,7 +34,7 @@ body.dark-mode .navbar {
   font-size: 16px;
   cursor: pointer;
   border-radius: 5px;
-  transition: background-color 0.3s, color 0.3s;
+  transition: background-color 0.3s, color 0.3s, transform 0.2s;
 }
 
 /* Light Mode Links */
@@ -60,4 +61,35 @@ body.dark-mode .navbar-links button:hover {
 
 body.dark-mode .navbar-links button.active {
   background-color: #555;
+}
+
+/* Device Connect/Disconnect Button */
+.device-btn {
+  margin-left: 15px;
+  padding: 8px 15px;
+  border-radius: 5px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.device-btn.connected {
+  background-color: #00ff94; /* green */
+  color: #000;
+}
+
+.device-btn.connected:hover {
+  background-color: #00c853;
+  transform: scale(1.05);
+}
+
+.device-btn.disconnected {
+  background-color: #ff3f3f; /* red */
+  color: #fff;
+}
+
+.device-btn.disconnected:hover {
+  background-color: #e53935;
+  transform: scale(1.05);
 }

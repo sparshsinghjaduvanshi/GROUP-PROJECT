@@ -7,10 +7,13 @@ import Settings from "./components/Settings";
 import Alerts from "./components/Alerts";
 import Footer from "./components/Footer";
 import { SettingsProvider, SettingsContext } from "./SettingsContext";
+import { DeviceProvider, DeviceContext } from "./DeviceContext"; // <- new
 import "./App.css";
 
+// AppContent now has access to DeviceContext
 function AppContent({ currentPage, setCurrentPage }) {
   const { settings } = useContext(SettingsContext);
+  const { deviceConnected, setDeviceConnected } = useContext(DeviceContext);
 
   // Apply theme to body
   useEffect(() => {
@@ -36,7 +39,26 @@ function AppContent({ currentPage, setCurrentPage }) {
 
   return (
     <div className="App">
-      <Navbar currentPage={currentPage} setCurrentPage={setCurrentPage} />
+      {/* Navbar now gets access to global device status */}
+      <Navbar
+        currentPage={currentPage}
+        setCurrentPage={setCurrentPage}
+        deviceConnected={deviceConnected}
+        setDeviceConnected={setDeviceConnected} // button toggle
+      />
+
+      {/* Device status indicator at top of content (optional) */}
+      <div style={{ margin: "10px 0", textAlign: "center" }}>
+        <span
+          style={{
+            fontWeight: "bold",
+            color: deviceConnected ? "#00ff94" : "#ff3f3f",
+          }}
+        >
+          {deviceConnected ? "Device Connected ✅" : "Device Not Connected ❌"}
+        </span>
+      </div>
+
       <div className="page-content">{renderPage()}</div>
       <Footer />
     </div>
@@ -48,7 +70,9 @@ function App() {
 
   return (
     <SettingsProvider>
-      <AppContent currentPage={currentPage} setCurrentPage={setCurrentPage} />
+      <DeviceProvider>
+        <AppContent currentPage={currentPage} setCurrentPage={setCurrentPage} />
+      </DeviceProvider>
     </SettingsProvider>
   );
 }

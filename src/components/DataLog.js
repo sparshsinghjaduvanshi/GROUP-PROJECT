@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
+import { SettingsContext } from "../SettingsContext";
 import "./DataLog.css";
 
 function DataLog() {
+  const { settings } = useContext(SettingsContext);
   const [log, setLog] = useState([
-    // Sample initial data
     { time: "10:00:00", count: 12, particleSize: "10–30 μm", polymer: "Polyethylene" },
     { time: "10:05:00", count: 25, particleSize: "20–40 μm", polymer: "Polypropylene" },
   ]);
@@ -14,8 +15,7 @@ function DataLog() {
 
     let csvContent = "data:text/csv;charset=utf-8," + headers.join(",") + "\n";
     rows.forEach((rowArray) => {
-      let row = rowArray.join(",");
-      csvContent += row + "\n";
+      csvContent += rowArray.join(",") + "\n";
     });
 
     const encodedUri = encodeURI(csvContent);
@@ -28,31 +28,33 @@ function DataLog() {
   };
 
   return (
-    <div className="data-log">
+    <div className={`data-log ${settings.theme === "Dark" ? "dark-mode" : "light-mode"}`}>
       <h2>Data Log</h2>
       <button className="export-btn" onClick={exportCSV}>
         Export as CSV
       </button>
-      <table>
-        <thead>
-          <tr>
-            <th>Time</th>
-            <th>Count</th>
-            <th>Particle Size</th>
-            <th>Polymer Type</th>
-          </tr>
-        </thead>
-        <tbody>
-          {log.map((entry, index) => (
-            <tr key={index}>
-              <td>{entry.time}</td>
-              <td>{entry.count}</td>
-              <td>{entry.particleSize}</td>
-              <td>{entry.polymer}</td>
+      <div className="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Count</th>
+              <th>Particle Size</th>
+              <th>Polymer Type</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {log.map((entry, index) => (
+              <tr key={index}>
+                <td>{entry.time}</td>
+                <td>{entry.count}</td>
+                <td>{entry.particleSize}</td>
+                <td>{entry.polymer}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

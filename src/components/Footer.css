@@ -1,9 +1,14 @@
+/* Footer */
 .footer {
+  width: 100%;
+  padding: 15px 0;
+  background-color: #1a1a2e;
+  color: #ffffff;
   text-align: center;
-  padding: 10px 0;
-  margin-top: auto;
-  font-size: 14px;
-  transition: background-color 0.3s, color 0.3s;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
 }
 
 /* Light Mode Footer (original blue) */
