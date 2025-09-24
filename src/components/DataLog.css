@@ -7,20 +7,26 @@
 
 /* Table Container with Scroll & Unique Background */
 .table-container {
-  max-height: 60vh; /* vertical scroll */
+  max-height: 60vh;
   overflow-y: auto;
   margin-top: 15px;
   border-radius: 12px;
   backdrop-filter: blur(5px);
   padding: 15px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
-  transition: background 0.3s, color 0.3s;
+  transition: background-color 0.3s, color 0.3s;
 }
 
-/* Export Button */
+/* Export Buttons */
+.export-buttons {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
 .export-btn {
   padding: 12px 25px;
-  background-color: #9b5de5; /* unique purple */
+  background-color: #9b5de5; 
   border: none;
   border-radius: 8px;
   color: #ffffff;
@@ -49,12 +55,12 @@ th, td {
 
 /* Light Mode */
 body.light-mode .data-log {
-  background: #e6f0ff; /* light bluish background */
+  background: #e6f0ff;
   color: #000;
 }
 
 body.light-mode .table-container {
-  background: #cfcfff; /* unique light purple */
+  background: #cfcfff;
 }
 
 body.light-mode th {
@@ -72,17 +78,17 @@ body.light-mode td {
 
 /* Dark Mode */
 body.dark-mode .data-log {
-  background: linear-gradient(135deg, #2c003e, #3a007d, #4b00b8); /* unique dark purple gradient */
+  background: linear-gradient(135deg, #2c003e, #3a007d, #4b00b8);
   color: #ffffff;
 }
 
 body.dark-mode .table-container {
-  background: rgba(120, 50, 180, 0.85); /* purple tone with transparency */
+  background: rgba(120, 50, 180, 0.85);
 }
 
 body.dark-mode th {
   background-color: #6a1b9a;
-  color: #ffd6ff; /* soft pinkish text for contrast */
+  color: #ffd6ff;
 }
 
 body.dark-mode tr:nth-child(even) {

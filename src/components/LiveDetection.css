@@ -1,16 +1,14 @@
-/* Base live-detection styling */
 .live-detection {
   padding: 40px;
-  font-family: 'Arial', sans-serif;
   min-height: 100vh;
-  position: relative;
+  font-family: 'Arial', sans-serif;
   color: var(--text-color);
   background: var(--bg-gradient);
-  overflow-y: auto; /* vertical scroll for Live Detection */
+  position: relative;
+  overflow-y: auto;
   transition: background 0.3s, color 0.3s;
 }
 
-/* Floating particles */
 .live-detection::before {
   content: '';
   position: absolute;
@@ -28,8 +26,26 @@
   100% { background-position: 200px 200px; }
 }
 
-/* Two-column layout */
-.live-detection-content {
+/* Pulsating live count */
+.live-count {
+  font-size: 50px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 30px;
+  position: relative;
+  transition: transform 0.3s;
+}
+
+.delta {
+  font-size: 24px;
+  margin-left: 15px;
+}
+
+.delta.up { color: #00ff94; }
+.delta.down { color: #ff6b6b; }
+
+/* Layout */
+.live-content {
   display: flex;
   gap: 25px;
   flex-wrap: wrap;
@@ -37,38 +53,47 @@
   z-index: 1;
 }
 
-/* Left Column: Chart */
-.chart-column {
-  flex: 1 1 50%;
-}
-
-/* Right Column: Info / Controls */
-.info-column {
-  flex: 1 1 45%;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-/* Chart container */
-.chart-container {
+.chart-wrapper {
+  flex: 1 1 60%;
+  background: var(--chart-bg);
   padding: 20px;
   border-radius: 15px;
-  background: var(--chart-bg);
   backdrop-filter: blur(6px);
   box-shadow: 0 8px 25px rgba(0,0,0,0.5);
-  position: relative;
-  z-index: 1;
-  transition: background 0.3s;
+}
+
+/* Session stats */
+.stats-controls {
+  flex: 1 1 35%;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.session-stats {
+  padding: 20px;
+  background: var(--chart-bg);
+  border-radius: 15px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+
+.session-stats h3 {
+  margin-bottom: 15px;
+}
+
+.session-stats p {
+  margin: 6px 0;
+  font-weight: bold;
 }
 
 /* Buttons */
-.buttons {
+.controls {
   display: flex;
   gap: 15px;
 }
 
-.buttons button {
+.controls button {
   padding: 12px 25px;
   background-color: var(--btn-bg);
   border: none;
@@ -80,24 +105,32 @@
   transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
 }
 
-.buttons button:hover {
+.controls button:hover {
   background-color: var(--btn-hover);
   transform: scale(1.05);
   box-shadow: 0 0 15px rgba(0, 173, 181, 0.7);
 }
 
-/* Alerts */
-.alert {
-  padding: 15px 20px;
-  border-radius: 12px;
-  background-color: rgba(255, 0, 0, 0.85);
-  color: #ffffff;
-  font-weight: bold;
-  text-align: center;
-  box-shadow: 0 6px 20px rgba(255, 0, 0, 0.5);
+/* Current Scan Info Card */
+.current-scan-card {
+  margin-top: 25px;
+  padding: 20px;
+  border-radius: 15px;
+  background: var(--chart-bg);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.5);
 }
 
-/* ===== Light Mode Variables ===== */
+.current-scan-card h3 {
+  margin-bottom: 15px;
+}
+
+.current-scan-card p {
+  margin: 5px 0;
+  font-weight: bold;
+}
+
+/* Light mode */
 body.light-mode {
   --bg-gradient: linear-gradient(135deg, #869dc4, #0c3c52);
   --text-color: #000000;
@@ -107,7 +140,7 @@ body.light-mode {
   --btn-text: #ffffff;
 }
 
-/* ===== Dark Mode Variables ===== */
+/* Dark mode */
 body.dark-mode {
   --bg-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
   --text-color: #ffffff;
@@ -115,4 +148,67 @@ body.dark-mode {
   --btn-bg: #00adb5;
   --btn-hover: #008b95;
   --btn-text: #ffffff;
+}
+
+/* Existing styles... */
+
+/* New Scan Button */
+.new-scan-btn {
+  margin-bottom: 15px;
+  padding: 8px 16px;
+  background-color: #00f5d4;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  color: #000;
+  font-weight: bold;
+}
+
+/* Existing styles ... */
+
+/* New Scan Button */
+.new-scan-btn {
+  margin-bottom: 15px;
+  padding: 8px 16px;
+  background-color: #00f5d4;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  color: #000;
+  font-weight: bold;
+}
+
+/* Modal Styles */
+.modal-backdrop {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  width: 400px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-form input {
+  width: 100%;
+  padding: 6px 8px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
 }

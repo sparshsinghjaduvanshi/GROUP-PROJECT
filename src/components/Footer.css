@@ -5,8 +5,6 @@
   background-color: #1a1a2e;
   color: #ffffff;
   text-align: center;
-  position: fixed;
-  bottom: 0;
   left: 0;
   z-index: 100;
 }
